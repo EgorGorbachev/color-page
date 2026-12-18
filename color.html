@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Смена цвета</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #e8eef6;
+      color: #1a2332;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    main {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+      font-weight: 650;
+    }
+
+    p {
+      margin: 0 0 1.5rem;
+      color: inherit;
+      opacity: 0.75;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.85rem 1.6rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      background: #1a2332;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(26, 35, 50, 0.18);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Цвет экрана</h1>
+    <p id="label">Сейчас: голубой</p>
+    <button type="button" id="change">Сменить цвет</button>
+  </main>
+  <script>
+    const colors = [
+      { name: "голубой", value: "#e8eef6", ink: "#1a2332" },
+      { name: "персиковый", value: "#f6e4d8", ink: "#3a2418" },
+      { name: "мятный", value: "#d8f0e6", ink: "#163028" },
+      { name: "сиреневый", value: "#eadff6", ink: "#2a1d3a" },
+      { name: "песочный", value: "#f4efd8", ink: "#332c14" }
+    ];
+
+    let index = 0;
+    const label = document.getElementById("label");
+    const button = document.getElementById("change");
+
+    function apply(color) {
+      document.body.style.backgroundColor = color.value;
+      document.body.style.color = color.ink;
+      label.textContent = "Сейчас: " + color.name;
+    }
+
+    button.addEventListener("click", function () {
+      index = (index + 1) % colors.length;
+      apply(colors[index]);
+    });
+  </script>
+</body>
+</html>
